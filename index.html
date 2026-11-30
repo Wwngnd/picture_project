@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBT UTBK Kedokteran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F4;--card:#fff;--ink:#12262B;--mute:#5B6F75;--line:#D3DEE1;--teal:#0E6B6F;--teal-d:#094B4E;--ok:#1F7A4D;--flag:#D99A00;--bad:#B3392F;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1B1E;--card:#16272B;--ink:#E6EEF0;--mute:#97ACB1;--line:#2A4046;--teal:#3FB3B8;--teal-d:#7FD3D6;--ok:#4DB887;--flag:#F0B429;--bad:#EF7B70;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Public Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;min-height:100vh}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+.hide{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.btn{border:1px solid var(--teal);background:var(--teal);color:#fff;padding:10px 18px;border-radius:8px;font-weight:600}
+.btn:hover{background:var(--teal-d)}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn.ghost:hover{background:var(--bg)}
+.btn.warn{background:var(--flag);border-color:var(--flag);color:#1a1200}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Beranda */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start;padding-top:6vh}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+.hero p{color:var(--mute);max-width:52ch}
+.subtests{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.subtests li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:.95rem}
+.subtests span:last-child{color:var(--mute)}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:.92rem}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink)}
+.rules{font-size:.88rem;color:var(--mute);padding-left:18px;margin:16px 0 0}
+
+/* Ujian */
+.bar{position:sticky;top:0;z-index:5;background:var(--teal-d);color:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px}
+.bar b{font-weight:600}
+.timer{font-variant-numeric:tabular-nums;font-size:1.35rem;font-weight:700;padding:4px 14px;border-radius:8px;background:rgba(255,255,255,.14)}
+.timer.low{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.timer.low{animation:none}}
+.exam{display:grid;grid-template-columns:1fr 290px;gap:20px;align-items:start}
+.qhead{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem;margin-bottom:12px}
+.stim{background:var(--bg);border-left:4px solid var(--teal);padding:12px 14px;border-radius:0 8px 8px 0;margin-bottom:14px;font-size:.95rem}
+.qtext{font-size:1.1rem;font-weight:500;margin:0 0 16px;max-width:70ch}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+.opt:hover{border-color:var(--teal)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.opt.sel{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}
+.opt.sel .k{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.nav h3{margin:0 0 4px;font-size:.95rem}
+.group{margin-top:14px}
+.group small{color:var(--mute);display:block;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.n{aspect-ratio:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;font-weight:600;font-size:.85rem;position:relative}
+.n.ans{background:var(--ok);border-color:var(--ok);color:#fff}
+.n.flag::after{content:"";position:absolute;top:-1px;right:-1px;width:11px;height:11px;background:var(--flag);border-radius:0 6px 0 8px}
+.n.cur{outline:3px solid var(--teal);outline-offset:1px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1.5px solid var(--line)}
+
+/* Hasil */
+.score{font-size:clamp(3rem,10vw,5rem);font-weight:700;line-height:1;letter-spacing:-.03em}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.res div{border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.res b{display:block;font-size:1.4rem}
+.bw{height:7px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+.bw i{display:block;height:100%;background:var(--teal)}
+.rv{border-top:1px solid var(--line);padding:18px 0}
+.exp{background:var(--bg);padding:10px 14px;border-radius:8px;margin-top:12px;font-size:.92rem}
+dialog{border:1px solid var(--line);border-radius:12px;padding:24px;max-width:420px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+@media(max-width:820px){.hero,.exam{grid-template-columns:1fr}.nav{order:-1}.bar .wrap{padding:8px 14px}}
+</style>
+</head>
+<body>
+
+<!-- BERANDA -->
+<main id="home" class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Simulasi CBT UTBK<br>Rumpun Kedokteran</h1>
+      <p>Latihan ujian berbasis komputer dengan timer, penanda ragu-ragu, dan pembahasan setelah selesai. Format mengikuti subtes yang umum dipakai untuk seleksi Pendidikan Dokter.</p>
+      <ul class="subtests" id="subList"></ul>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 4px">Masuk ruang ujian</h2>
+      <label for="nama">Nama lengkap</label>
+      <input id="nama" autocomplete="name" placeholder="Contoh: Aulia Rahma">
+      <label for="nomor">Nomor peserta</label>
+      <input id="nomor" placeholder="Contoh: 26-0001234">
+      <ul class="rules">
+        <li>Waktu berjalan terus setelah ujian dimulai.</li>
+        <li>Jawaban tersimpan otomatis di browser ini.</li>
+        <li>Ujian terkirim otomatis saat waktu habis.</li>
+      </ul>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="startBtn">Mulai ujian</button>
+        <button class="btn ghost hide" id="resumeBtn">Lanjutkan ujian</button>
+      </div>
+      <p id="err" style="color:var(--bad);font-size:.9rem;margin:10px 0 0"></p>
+    </div>
+  </div>
+</main>
+
+<!-- UJIAN -->
+<section id="exam" class="hide">
+  <div class="bar"><div class="wrap">
+    <div><b id="who"></b><div style="font-size:.8rem;opacity:.8" id="whoNo"></div></div>
+    <div class="timer" id="timer" role="timer" aria-live="off">00:00:00</div>
+  </div></div>
+  <div class="wrap exam">
+    <div class="card">
+      <div class="qhead"><span id="qSub"></span><span id="qNo"></span></div>
+      <div id="stim" class="stim hide"></div>
+      <p class="qtext" id="qText"></p>
+      <div class="opts" id="opts"></div>
+      <div class="actions">
+        <button class="btn ghost" id="prev">Sebelumnya</button>
+        <button class="btn warn" id="flagBtn">Tandai ragu-ragu</button>
+        <button class="btn" id="next">Berikutnya</button>
+      </div>
+    </div>
+    <aside class="card nav">
+      <h3>Daftar soal</h3>
+      <div id="navGroups"></div>
+      <div class="legend">
+        <span><i style="background:var(--ok);border-color:var(--ok)"></i>Terjawab</span>
+        <span><i style="background:var(--flag);border-color:var(--flag)"></i>Ragu-ragu</span>
+        <span><i></i>Belum dijawab</span>
+      </div>
+      <button class="btn" style="width:100%;margin-top:18px" id="finishBtn">Selesaikan ujian</button>
+    </aside>
+  </div>
+</section>
+
+<!-- HASIL -->
+<main id="result" class="wrap hide">
+  <div class="card">
+    <p style="margin:0;color:var(--mute)" id="rName"></p>
+    <div class="score" id="rScore"></div>
+    <p id="rNote" style="color:var(--mute);margin:6px 0 0"></p>
+    <div class="res" id="rSub"></div>
+    <button class="btn" id="again">Ulangi simulasi</button>
+    <div id="review"></div>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <h3 style="margin-top:0">Selesaikan ujian?</h3>
+  <p id="dlgMsg" style="color:var(--mute)"></p>
+  <div style="display:flex;gap:10px;justify-content:flex-end">
+    <button class="btn ghost" id="dlgNo">Kembali</button>
+    <button class="btn" id="dlgYes">Ya, kirim jawaban</button>
+  </div>
+</dialog>
+
+<script>
+/* ============ KONFIGURASI (edit di sini) ============ */
+const DURASI_MENIT = 60;
+const KEY = 'cbt-kedokteran-v1';
+const SUBTES = [
+  {id:'pu',  nama:'Penalaran Umum'},
+  {id:'pk',  nama:'Pengetahuan Kuantitatif'},
+  {id:'lit', nama:'Literasi Bahasa Indonesia'},
+  {id:'bio', nama:'Biologi'},
+  {id:'kim', nama:'Kimia'}
+];
+/* Format soal: s=id subtes, stim=teks bacaan (opsional), q=pertanyaan, o=[pilihan A..E], a=index jawaban benar (0-4), e=pembahasan */
+const SOAL = [
+ {s:'pu',q:'Semua dokter harus lulus uji kompetensi. Sebagian lulusan kedokteran belum lulus uji kompetensi. Kesimpulan yang PASTI benar adalah...',o:['Sebagian lulusan kedokteran bukan dokter','Semua dokter adalah lulusan kedokteran','Sebagian lulusan kedokteran sudah menjadi dokter','Tidak ada dokter yang gagal uji kompetensi','Semua lulusan kedokteran gagal uji kompetensi'],a:0,e:'Dokter pasti lulus uji. Karena sebagian lulusan belum lulus, mereka belum berstatus dokter.'},
+ {s:'pu',q:'Pola bilangan: 2, 6, 12, 20, 30, ... Bilangan berikutnya adalah...',o:['38','40','42','44','46'],a:2,e:'Selisihnya 4, 6, 8, 10, lalu 12. Jadi 30 + 12 = 42.'},
+ {s:'pu',stim:'Sebuah puskesmas mencatat bahwa setelah program cuci tangan dimulai, kasus diare anak turun 30% dalam tiga bulan.',q:'Pernyataan yang paling melemahkan kesimpulan bahwa program cuci tangan menurunkan diare adalah...',o:['Program diikuti 200 keluarga','Pada periode yang sama, wilayah itu mendapat pasokan air bersih baru','Cuci tangan murah dilakukan','Puskesmas memiliki dua dokter','Kasus diare orang dewasa tetap'],a:1,e:'Ada faktor lain (air bersih) yang bisa menjelaskan penurunan, sehingga hubungan sebab-akibatnya melemah.'},
+ {s:'pk',q:'Seorang pasien mendapat infus 500 mL dengan laju 20 tetes/menit. Jika 1 mL = 20 tetes, berapa lama infus habis?',o:['5 jam 50 menit','6 jam 40 menit','7 jam 30 menit','8 jam 20 menit','9 jam 10 menit'],a:3,e:'500 mL = 10.000 tetes. 10.000 / 20 = 500 menit = 8 jam 20 menit.'},
+ {s:'pk',q:'Jika 3x + 2 = 5x - 10, maka nilai x adalah...',o:['3','4','5','6','7'],a:3,e:'3x + 2 = 5x - 10 → 12 = 2x → x = 6.'},
+ {s:'pk',q:'Harga obat naik 20% lalu turun 20%. Harga akhir dibanding harga awal adalah...',o:['Sama','Turun 4%','Naik 4%','Turun 2%','Naik 2%'],a:1,e:'1,2 × 0,8 = 0,96 → turun 4%.'},
+ {s:'lit',stim:'Resistensi antibiotik terjadi ketika bakteri berubah sehingga obat tidak lagi efektif. Penggunaan antibiotik tanpa resep dan penghentian terapi sebelum waktunya mempercepat proses tersebut, sehingga infeksi yang dahulu mudah diobati menjadi sulit ditangani.',q:'Gagasan utama bacaan tersebut adalah...',o:['Antibiotik tidak berguna','Penggunaan antibiotik yang tidak tepat mempercepat resistensi bakteri','Bakteri selalu berubah setiap tahun','Dokter harus menghindari antibiotik','Infeksi tidak dapat diobati'],a:1,e:'Bacaan menekankan bahwa penggunaan yang tidak tepat mempercepat resistensi.'},
+ {s:'lit',q:'Kalimat yang menggunakan kata baku dan ejaan yang tepat adalah...',o:['Pasien itu memeriksakan kesehatannya di apotik.','Dokter menganalisa hasil laboratorium.','Ia mengubah pola hidupnya menjadi lebih sehat.','Obat ini sangat efektip untuk demam.','Rumah sakit itu mempunyai fasilitas yang lengkap sekali sekali.'],a:2,e:'Bentuk baku: apotek, menganalisis, efektif. "Mengubah" benar.'},
+ {s:'lit',q:'Makna kata "komprehensif" dalam kalimat "Dokter melakukan pemeriksaan yang komprehensif" adalah...',o:['Cepat','Menyeluruh','Sederhana','Berulang','Rahasia'],a:1,e:'Komprehensif berarti mencakup banyak hal secara luas dan menyeluruh.'},
+ {s:'bio',q:'Organel yang berperan utama dalam respirasi sel untuk menghasilkan ATP adalah...',o:['Ribosom','Lisosom','Mitokondria','Badan Golgi','Retikulum endoplasma'],a:2,e:'Mitokondria adalah tempat siklus Krebs dan fosforilasi oksidatif yang menghasilkan ATP.'},
+ {s:'bio',q:'Pasangan suami istri bergolongan darah A heterozigot (IAi). Peluang anak bergolongan darah O adalah...',o:['0%','25%','50%','75%','100%'],a:1,e:'IAi × IAi menghasilkan IAIA, IAi, IAi, ii. Golongan O (ii) = 1/4 = 25%.'},
+ {s:'bio',q:'Hormon yang dihasilkan sel beta pulau Langerhans pankreas dan menurunkan kadar glukosa darah adalah...',o:['Glukagon','Adrenalin','Insulin','Tiroksin','Kortisol'],a:2,e:'Insulin dari sel beta meningkatkan pengambilan glukosa oleh sel sehingga kadar glukosa darah turun.'},
+ {s:'bio',q:'Bagian jantung yang memompa darah kaya oksigen ke seluruh tubuh melalui aorta adalah...',o:['Atrium kanan','Atrium kiri','Ventrikel kanan','Ventrikel kiri','Vena kava'],a:3,e:'Ventrikel kiri memompa darah beroksigen ke aorta untuk sirkulasi sistemik.'},
+ {s:'kim',q:'pH larutan HCl 0,001 M adalah...',o:['1','2','3','4','11'],a:2,e:'HCl asam kuat: [H+] = 10⁻³ M, maka pH = 3.'},
+ {s:'kim',q:'Gugus fungsi yang terdapat pada asam amino yang membuatnya bersifat amfoter adalah...',o:['-OH dan -CHO','-NH₂ dan -COOH','-CO- dan -OH','-NO₂ dan -OH','-SH dan -CH₃'],a:1,e:'Gugus amina (basa) dan karboksil (asam) membuat asam amino dapat bereaksi dengan asam maupun basa.'},
+ {s:'kim',q:'Jumlah mol dalam 18 gram glukosa (C₆H₁₂O₆, Mr = 180) adalah...',o:['0,01 mol','0,1 mol','1 mol','10 mol','18 mol'],a:1,e:'n = massa / Mr = 18 / 180 = 0,1 mol.'}
+];
+/* =================================================== */
+
+const $ = id => document.getElementById(id);
+const huruf = ['A','B','C','D','E'];
+let S = null, tick = null;
+
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function clear(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+const fmt = ms => { const t=Math.max(0,Math.floor(ms/1000)); return [Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(n=>String(n).padStart(2,'0')).join(':'); };
+const show = id => { ['home','exam','result'].forEach(x=>$(x).classList.toggle('hide',x!==id)); window.scrollTo(0,0); };
+
+// Beranda
+$('subList').innerHTML = SUBTES.map(t=>`<li><span>${t.nama}</span><span>${SOAL.filter(q=>q.s===t.id).length} soal</span></li>`).join('') +
+  `<li><b>Total waktu</b><b>${DURASI_MENIT} menit</b></li>`;
+const saved = load();
+if(saved && !saved.done){ $('resumeBtn').classList.remove('hide'); $('nama').value=saved.nama; $('nomor').value=saved.nomor; }
+
+$('startBtn').onclick = () => {
+  const nama=$('nama').value.trim(), nomor=$('nomor').value.trim();
+  if(!nama||!nomor){ $('err').textContent='Isi nama lengkap dan nomor peserta terlebih dahulu.'; return; }
+  S = {nama,nomor,end:Date.now()+DURASI_MENIT*60000,ans:{},flag:{},i:0,done:false};
+  save(); startExam();
+};
+$('resumeBtn').onclick = () => { S = load(); startExam(); };
+
+function startExam(){
+  $('who').textContent=S.nama; $('whoNo').textContent='No. '+S.nomor;
+  show('exam'); buildNav(); render();
+  clearInterval(tick); tick=setInterval(updateTimer,500); updateTimer();
+}
+function updateTimer(){
+  const left=S.end-Date.now();
+  $('timer').textContent=fmt(left);
+  $('timer').classList.toggle('low',left<5*60000);
+  if(left<=0) finish();
+}
+
+function buildNav(){
+  $('navGroups').innerHTML = SUBTES.map(t=>{
+    const btns = SOAL.map((q,i)=>q.s===t.id?`<button class="n" data-i="${i}" aria-label="Soal ${i+1}">${i+1}</button>`:'').join('');
+    return `<div class="group"><small>${t.nama}</small><div class="grid">${btns}</div></div>`;
+  }).join('');
+  $('navGroups').onclick = e => { const b=e.target.closest('.n'); if(b){ S.i=+b.dataset.i; save(); render(); } };
+}
+
+function render(){
+  const q=SOAL[S.i], sub=SUBTES.find(t=>t.id===q.s);
+  $('qSub').textContent=sub.nama; $('qNo').textContent=`Soal ${S.i+1} dari ${SOAL.length}`;
+  $('stim').classList.toggle('hide',!q.stim); $('stim').textContent=q.stim||'';
+  $('qText').textContent=q.q;
+  $('opts').innerHTML=q.o.map((t,k)=>`<button class="opt ${S.ans[S.i]===k?'sel':''}" data-k="${k}"><span class="k">${huruf[k]}</span><span>${t}</span></button>`).join('');
+  $('prev').disabled=S.i===0; $('next').disabled=S.i===SOAL.length-1;
+  $('flagBtn').textContent=S.flag[S.i]?'Hapus tanda ragu-ragu':'Tandai ragu-ragu';
+  document.querySelectorAll('.n').forEach(b=>{
+    const i=+b.dataset.i;
+    b.className='n'+(S.ans[i]!==undefined?' ans':'')+(S.flag[i]?' flag':'')+(i===S.i?' cur':'');
+  });
+}
+$('opts').onclick = e => { const b=e.target.closest('.opt'); if(!b) return; const k=+b.dataset.k; if(S.ans[S.i]===k) delete S.ans[S.i]; else S.ans[S.i]=k; save(); render(); };
+$('prev').onclick = () => { S.i--; save(); render(); };
+$('next').onclick = () => { S.i++; save(); render(); };
+$('flagBtn').onclick = () => { S.flag[S.i]=!S.flag[S.i]; if(!S.flag[S.i]) delete S.flag[S.i]; save(); render(); };
+document.addEventListener('keydown',e=>{
+  if($('exam').classList.contains('hide')||$('dlg').open) return;
+  if(e.key==='ArrowRight'&&S.i<SOAL.length-1){S.i++;save();render();}
+  if(e.key==='ArrowLeft'&&S.i>0){S.i--;save();render();}
+});
+
+$('finishBtn').onclick = () => {
+  const blank=SOAL.length-Object.keys(S.ans).length, fl=Object.keys(S.flag).length;
+  $('dlgMsg').textContent=`${blank} soal belum dijawab dan ${fl} soal masih ditandai ragu-ragu. Jawaban tidak bisa diubah setelah dikirim.`;
+  $('dlg').showModal();
+};
+$('dlgNo').onclick = () => $('dlg').close();
+$('dlgYes').onclick = () => { $('dlg').close(); finish(); };
+
+function finish(){
+  clearInterval(tick); if($('dlg').open) $('dlg').close();
+  S.done=true; save();
+  const per={}; SUBTES.forEach(t=>per[t.id]={b:0,n:0});
+  SOAL.forEach((q,i)=>{ per[q.s].n++; if(S.ans[i]===q.a) per[q.s].b++; });
+  const benar=Object.values(per).reduce((a,x)=>a+x.b,0);
+  const skor=Math.round(benar/SOAL.length*1000); // skala 0-1000 (simulasi sederhana, bukan skor IRT resmi)
+  $('rName').textContent=`${S.nama} · No. ${S.nomor}`;
+  $('rScore').textContent=skor;
+  $('rNote').textContent=`${benar} benar dari ${SOAL.length} soal. Skor skala 1000 ini hanya simulasi, bukan penilaian IRT resmi UTBK.`;
+  $('rSub').innerHTML=SUBTES.map(t=>{const p=per[t.id];return `<div>${t.nama}<b>${p.b}/${p.n}</b><div class="bw"><i style="width:${p.n?p.b/p.n*100:0}%"></i></div></div>`;}).join('');
+  $('review').innerHTML='<h2>Pembahasan</h2>'+SOAL.map((q,i)=>{
+    const u=S.ans[i], st=u===undefined?'Tidak dijawab':(u===q.a?'Benar':'Salah');
+    return `<div class="rv"><div class="qhead"><span>Soal ${i+1} · ${SUBTES.find(t=>t.id===q.s).nama}</span><b style="color:${u===q.a?'var(--ok)':'var(--bad)'}">${st}</b></div>
+    ${q.stim?`<div class="stim">${q.stim}</div>`:''}<p class="qtext">${q.q}</p>
+    <div class="opts">${q.o.map((t,k)=>`<div class="opt ${k===q.a?'right':(k===u?'wrong':'')}"><span class="k">${huruf[k]}</span><span>${t}</span></div>`).join('')}</div>
+    <div class="exp"><b>Pembahasan:</b> ${q.e}</div></div>`;}).join('');
+  show('result');
+}
+$('again').onclick = () => { clear(); S=null; $('resumeBtn').classList.add('hide'); $('nama').value=''; $('nomor').value=''; show('home'); };
+</script>
+</body>
+</html>
